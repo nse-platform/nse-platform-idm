@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.apache.syncope</groupId>
+        <artifactId>syncope</artifactId>
+        <version>4.0.0-M1</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>org.nse</groupId>
+    <artifactId>nse-platform-idm</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>Nse-Platform :: IDM</name>
+    <description>IDM 用户生命周期管理、外部系统账号同步，提供 Apache Syncope 提供的所有服务。</description>
+    <url/>
+    <licenses>
+        <license/>
+    </licenses>
+    <developers>
+        <developer/>
+    </developers>
+    <scm>
+        <connection/>
+        <developerConnection/>
+        <tag/>
+        <url/>
+    </scm>
+    <properties>
+        <java.version>21</java.version>
+        <spring.profiles.active>embedded,all</spring.profiles.active>
+        <syncope.version>4.0.0-M1</syncope.version>
+        <secretKey>nse</secretKey>
+        <anonymousKey>nse</anonymousKey>
+        <jwsKey>nse</jwsKey>
+        <adminPassword>DE088591C00CC98B36F5ADAAF7DA2B004CF7F2FE7BBB45B766B6409876E2F3DB13C7905C6AA59464</adminPassword>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>6.6.10.Final</version>
+        </dependency>
+
+
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-spring-boot-starter-jaxrs</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-cache</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>jcache</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-log4j2</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lmax</groupId>
+            <artifactId>disruptor</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.syncope.core.idrepo</groupId>
+            <artifactId>syncope-core-idrepo-rest-cxf</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.syncope.core</groupId>
+            <artifactId>syncope-core-workflow-java</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.syncope.core</groupId>
+            <artifactId>syncope-core-persistence-jpa</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.webjars</groupId>
+            <artifactId>swagger-ui</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- 数据库驱动 -->
+
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+        </dependency>
+
+
+        <dependency>
+            <groupId>org.apache.syncope.core.idm</groupId>
+            <artifactId>syncope-core-idm-rest-cxf</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.syncope.core.am</groupId>
+            <artifactId>syncope-core-am-rest-cxf</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.syncope.core</groupId>
+            <artifactId>syncope-core-self-keymaster-starter</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.syncope.common.keymaster</groupId>
+            <artifactId>syncope-common-keymaster-client-zookeeper</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+
+
+        <!-- 扩展 -->
+
+        <dependency>
+            <groupId>org.apache.syncope.ext.flowable</groupId>
+            <artifactId>syncope-ext-flowable-rest-cxf</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.syncope.ext.saml2sp4ui</groupId>
+            <artifactId>syncope-ext-saml2sp4ui-rest-cxf</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.syncope.ext.saml2sp4ui</groupId>
+            <artifactId>syncope-ext-saml2sp4ui-persistence-jpa</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.syncope.ext.oidcc4ui</groupId>
+            <artifactId>syncope-ext-oidcc4ui-rest-cxf</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.syncope.ext.oidcc4ui</groupId>
+            <artifactId>syncope-ext-oidcc4ui-persistence-jpa</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.syncope.ext.scimv2</groupId>
+            <artifactId>syncope-ext-scimv2-rest-cxf</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.syncope.ext.scimv2</groupId>
+            <artifactId>syncope-ext-scimv2-scim-rest-cxf</artifactId>
+            <version>${syncope.version}</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.openjpa</groupId>
+                <artifactId>openjpa-maven-plugin</artifactId>
+                <inherited>true</inherited>
+                <configuration>
+                    <persistenceXmlFile>${project.basedir}/src/main/resources/persistence-enhance.xml
+                    </persistenceXmlFile>
+                    <includes>org/nse/platform/iam/domain/jpa/entities/*.class</includes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>enhancer</id>
+                        <phase>process-classes</phase>
+                        <goals>
+                            <goal>enhance</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <inherited>true</inherited>
+                <configuration>
+                    <outputDirectory>${project.build.directory}/swagger-ui</outputDirectory>
+                    <includeGroupIds>org.webjars</includeGroupIds>
+                    <includeArtifactIds>swagger-ui</includeArtifactIds>
+                    <includes>**</includes>
+                    <excludes>**/*.gz</excludes>
+                    <scope>provided</scope>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>set-bundles</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>/Users/zhouyiwen/avalon/work/nse-platform/nse-support/bundles
+                            </outputDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack-dependencies</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <inherited>true</inherited>
+                <executions>
+                    <execution>
+                        <id>copy-swagger-resources-in-place</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.outputDirectory}/META-INF/resources/</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>
+                                        ${project.build.directory}/swagger-ui/META-INF/resources/webjars/swagger-ui/${swagger-ui.version}
+                                    </directory>
+                                    <excludes>
+                                        <exclude>index.html</exclude>
+                                    </excludes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>io.github.git-commit-id</groupId>
+                <artifactId>git-commit-id-maven-plugin</artifactId>
+                <configuration>
+                    <failOnNoGitDirectory>false</failOnNoGitDirectory>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+            </plugin>
+        </plugins>
+
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+            <resource>
+                <directory>src/main/resources/all</directory>
+                <filtering>true</filtering>
+            </resource>
+
+            <!--            <resource>-->
+            <!--                <directory>${basedir}/src/main/resources</directory>-->
+            <!--                <filtering>true</filtering>-->
+            <!--                <includes>-->
+            <!--                    <include>banner.txt</include>-->
+            <!--                </includes>-->
+            <!--            </resource>-->
+        </resources>
+    </build>
+</project>
